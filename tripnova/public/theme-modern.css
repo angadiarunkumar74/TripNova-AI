@@ -1,0 +1,46 @@
+/* Safe modern polish: keeps original colours and text visible; only softens shapes, fonts, shadows */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f5f7fb;--line:#e3e8f0}
+body{font-family:'Inter','Poppins',system-ui,sans-serif;background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.01em}
+header{box-shadow:0 4px 18px rgba(15,23,42,.12)}
+nav button{border-radius:999px;transition:background .2s}
+.hero,.card,.place,.hotel,.history,.modecard,.choice{border-radius:18px;box-shadow:0 6px 22px -10px rgba(15,23,42,.18);transition:transform .2s,box-shadow .2s}
+.card:hover,.place:hover,.hotel:hover,.modecard:hover{transform:translateY(-2px);box-shadow:0 14px 32px -12px rgba(15,23,42,.28)}
+input,select,textarea{border-radius:12px;font-family:inherit;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:0;box-shadow:0 0 0 4px color-mix(in srgb,var(--indigo) 18%,transparent)}
+.btn{border-radius:12px;font-weight:700;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px)}
+.badge{border-radius:999px}
+.gp-list{border-radius:14px;box-shadow:0 18px 38px -12px rgba(15,23,42,.28)}
+@media(max-width:700px){main{padding:12px}}
+
+/* Simplified city panel: no stats strip or generic tip */
+.city-stats,#cityTip{display:none!important}
+
+/* Colour themes: only palette variables change, so all text stays readable */
+:root{--brand-d:#0a4d55;--brand-m:#0b6b73;--brand-l:#14b8b0}
+:root[data-theme="tripnova"]{--indigo:#0e9aa0;--indigo-d:#0a4d55;--gold:#14b8b0;--gold-d:#0e8f95;--maroon:#be123c;--green:#15803d;--bg:#f0fdfc;--line:#c5ebe9;--brand-d:#0a4d55;--brand-m:#0b6b73;--brand-l:#14b8b0}
+:root[data-theme="ocean"]{--indigo:#0e7490;--indigo-d:#164e63;--gold:#d97706;--gold-d:#b45309;--maroon:#be123c;--green:#15803d;--bg:#f0f9ff;--line:#cfe8f1;--brand-d:#164e63;--brand-m:#155e75;--brand-l:#0891b2}
+:root[data-theme="sunset"]{--indigo:#c2410c;--indigo-d:#7c2d12;--gold:#ca8a04;--gold-d:#a16207;--maroon:#be123c;--green:#15803d;--bg:#fff7ed;--line:#fed7aa;--brand-d:#7c2d12;--brand-m:#9a3412;--brand-l:#ea580c}
+:root[data-theme="forest"]{--indigo:#166534;--indigo-d:#14532d;--gold:#ca8a04;--gold-d:#a16207;--maroon:#be123c;--green:#15803d;--bg:#f0fdf4;--line:#bbf7d0;--brand-d:#14532d;--brand-m:#15803d;--brand-l:#22c55e}
+:root[data-theme="royal"]{--indigo:#6d28d9;--indigo-d:#4c1d95;--gold:#d97706;--gold-d:#b45309;--maroon:#be123c;--green:#15803d;--bg:#faf5ff;--line:#e9d5ff;--brand-d:#4c1d95;--brand-m:#5b21b6;--brand-l:#8b5cf6}
+:root[data-theme="rose"]{--indigo:#be185d;--indigo-d:#831843;--gold:#d97706;--gold-d:#b45309;--maroon:#be123c;--green:#15803d;--bg:#fff1f2;--line:#fecdd3;--brand-d:#831843;--brand-m:#9d174d;--brand-l:#ec4899}
+:root[data-theme="classic"]{--indigo:#1e3a5f;--indigo-d:#0f2744;--gold:#c9962e;--gold-d:#a67c1f;--maroon:#be123c;--green:#15803d;--bg:#f5f7fb;--line:#e3e8f0;--brand-d:#0f2744;--brand-m:#173152;--brand-l:#2f5d95}
+#themePick{position:fixed;left:14px;bottom:14px;z-index:99999;font-family:Inter,system-ui,sans-serif}
+#themePick .tp-btn{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--brand-d);color:#fff;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.28)}
+#themePick .tp-menu{display:none;position:absolute;left:0;bottom:54px;min-width:190px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 16px 36px rgba(0,0,0,.25);flex-direction:column;gap:2px}
+#themePick.open .tp-menu{display:flex}
+#themePick .tp-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;cursor:pointer;color:#1f2937;font-size:14px;font-weight:600}
+#themePick .tp-row:hover{background:var(--bg)}
+#themePick .tp-row.on{background:var(--bg);outline:2px solid var(--indigo)}
+#themePick .tp-dot{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px #cbd5e1;flex:0 0 22px}
+/* Theme button placement: bottom on phones, top-right on laptops */
+@media (min-width:768px){
+  #themePick{left:auto;right:18px;top:88px;bottom:auto}
+  #themePick .tp-menu{left:auto;right:0;bottom:auto;top:56px}
+}
+@media (max-width:767px){
+  #themePick{left:auto;right:14px;bottom:18px}
+  #themePick .tp-menu{left:auto;right:0}
+}
